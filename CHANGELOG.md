@@ -1,3 +1,14 @@
+## [1.0.0-dev.3](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-19)
+
+### ✨ New Features
+
+* add Character.AI 1.17.4 compatibility target ([1bdb0c1](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/1bdb0c17d3af3db96c6e5ad516251bb8267e09cd))
+* add opt-in Amplitude Engagement privacy patch ([cc663b0](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/cc663b0a6fb893515d262e0623869b30e4491e0e))
+
+### 🐛 Bug Fixes
+
+* use shared Character.AI compatibility target ([20f45e4](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/20f45e4a31c1a87334b99340306c51475ea5bdb4))
+
 ## [1.0.0-dev.2](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-19)
 
 ### ✨ New Features
