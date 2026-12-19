@@ -3,65 +3,78 @@
 ## Supported target
 
 - Android application ID: `ai.character.app`
-- Project type: Morphe patch bundle
-- Compatibility policy: explicit app-version support; fail closed when fingerprints do not match.
+- Inspected artifact: Character.AI 1.17.4, version code 162 (APKM).
+- Project type: Morphe patch bundle.
+- Compatibility policy: exact app-version support; fail closed when fingerprints do not match.
 
 ## Phase 0 — reverse-engineering and compatibility baseline
 
-- Record the exact APK version, version code, min/target SDK, ABI, and signing certificate digest.
-- Inspect the manifest, DEX classes, resources, and embedded SDK declarations.
-- Map the app's UI framework and identify the actual ad placements, promotion surfaces, analytics SDKs, and startup providers.
-- Build a fingerprint inventory with confidence and version coverage.
-- Keep chat, authentication, safety, media, and subscription state flows out of scope.
+- [x] Inspect the supplied APKM, manifest, DEX classes, resources and embedded SDK declarations.
+- [x] Record package, version, version code, minimum SDK and APKM ABI variants.
+- [x] Identify app-owned Amplitude Engagement initialization method.
+- [x] Identify compiled React Native/Hermes theme and ad-related identifiers.
+- [ ] Map exact ad rendering call paths and distinguish ads from first-party promotions.
+- [ ] Record signing certificate digest and runtime behavior on a clean install.
 
-**Exit criteria:** a reproducible APK baseline and evidence-backed fingerprints. No guessed package/class names.
+**Exit status:** partial. Static baseline exists; runtime tracing and exact ad view call paths remain open.
 
 ## Phase 1 — privacy
 
-1. Inventory SDK initialization and data collection surfaces.
-2. Separate essential service traffic from optional analytics/advertising traffic.
-3. Add narrowly scoped, version-gated controls for verified non-essential behavior.
-4. Preserve crash diagnostics only where clearly disclosed and user-controllable.
-5. Add a compatibility-safe default and document every changed code path.
+- [x] Remove Android AD_ID and Privacy Sandbox advertising permissions.
+- [x] Add an opt-in early return for the app-owned Amplitude Engagement initializer.
+- [x] Keep the separate Amplitude analytics instance explicitly out of scope.
+- [x] Keep screenshot protection opt-in because it also blocks legitimate captures.
+- [ ] Verify all patches on a device with the exact supported app version.
+- [ ] Audit the remaining analytics/consent paths before adding further collection controls.
 
-**Guardrails:** no blanket host blocking, no removal of authentication or service security, no collection or upload of user data by CaiPrivacy.
+**Guardrails:** no blanket host blocking, no removal of authentication or service security, and no collection or upload of user data by CaiPrivacy.
 
 ## Phase 2 — ads and promotional UI
 
-- Identify ad SDK rendering paths and in-app promotional components independently.
-- Remove or suppress only the ad/promotion view path after confirming it is distinct from chat and account functionality.
-- Do not spoof subscription entitlements, bypass paid features, or interfere with ad-reward/accounting APIs.
-- Provide a clear compatibility note for each supported version.
+- [ ] Identify actual ad SDK rendering paths and first-party promotional components separately.
+- [ ] Confirm a patch point that suppresses ad presentation without changing chat, account, safety, media or subscription behavior.
+- [ ] Add a narrowly scoped patch only after the call path and fingerprint are verified.
+- [ ] Document whether the patch hides ad UI, prevents ad loading, or changes measurement; do not conflate these effects.
+
+No ad-card/template suppression is currently implemented. SDK presence and bundle string matches alone are not sufficient evidence for a safe patch point.
 
 ## Phase 3 — visual customization
 
-Explore only features supported by the app's real UI framework:
-- accent and surface color presets
-- custom chat background or wallpaper, if the view uses a patchable resource/component
-- message bubble shape and spacing
-- typography scale and contrast
-- compact/comfortable layout density
-- reduced motion and selective transition tuning
+The inspected bundle contains identifiers such as `handleSetChatColors` and `handleSetWallpaper`. These are leads, not proof of a complete or patchable implementation.
 
-Prefer native resource/style hooks over brittle runtime view traversal. Avoid heavy blur, continuous animation, and expensive image effects on low-memory devices.
+- [ ] Map handler → state persistence → rendered component.
+- [ ] Prefer native resource/style hooks over brittle Hermes bytecode replacement.
+- [ ] Explore accent/surface presets, wallpaper/background options, bubble shape, typography scale, contrast and layout density.
+- [ ] Keep animation effects optional and low-cost for lower-memory devices.
+
+No theme, wallpaper or animation patch is currently implemented.
 
 ## Phase 4 — quality of life
 
-- reduced-distraction mode
-- improved contrast/readability presets
-- optional haptic and animation reduction
-- clear settings descriptions and reset-to-default behavior
+- [ ] Reduced-distraction mode.
+- [ ] Readability and contrast presets.
+- [ ] Optional haptic and animation reduction.
+- [ ] Clear descriptions and reset-to-default behavior.
 
 ## Verification matrix
 
-For every patch:
-- exact Character.AI version and version code
-- fingerprint match count and failure behavior
+For each patch and supported version:
+
+- exact package, version and version code
+- fingerprint match and fail-closed behavior
 - build and Android API compatibility checks
-- cold start, login, chat send/receive, chat history, voice/media, and settings smoke tests as applicable
-- regression test with feature enabled and disabled
-- document known limitations
+- clean install and cold start
+- login, chat send/receive and history
+- voice/media, notifications and settings as applicable
+- feature enabled/disabled regression comparison
+- known limitations and tested device/OS recorded
 
-## Current status
+## Current release status
 
-Planning and repository setup only. Functional patch code has not yet been added or tested. The next required input for implementation is a legally obtained APK of the exact Character.AI version to inspect, or a reproducible DEX/resource dump from that version. Never include account data or private conversations in that artifact.
+- Latest published development bundle: `v1.0.0-dev.3`.
+- CI release workflow completed successfully for commit `9c79591d30a2b170d29c3a7fe3f976512dea9e08`.
+- The CI result verifies packaging/compilation, not on-device runtime correctness.
+- Runtime tests have not yet been performed.
+- Exact compatibility is currently limited to Character.AI 1.17.4 (version code 162).
+
+The supplied APKM was used as a static inspection artifact. Do not include account data or private conversations in future test artifacts.
