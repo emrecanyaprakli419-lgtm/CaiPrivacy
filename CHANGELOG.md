@@ -1,3 +1,9 @@
+## [1.0.0-dev.5](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* upload the actual Talaria workspace path ([baefc1e](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/baefc1e2bcb29174f1871929d9342b6543f24915))
+
 ## [1.0.0-dev.4](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-19)
 
 ### 🐛 Bug Fixes
