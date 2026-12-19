@@ -12,8 +12,8 @@ private object CaiPrivacyBundleAsset
  *
  * The compressed resource is generated and round-trip validated by
  * tools/build_characterai_hbc98.sh before the patch bundle is packaged.
- * Failing closed is intentional: a missing resource must never produce a
- * partially patched Character.AI installation.
+ * Failing closed is intentional: a missing or invalid resource must never
+ * produce a partially patched Character.AI installation.
  */
 @Suppress("unused")
 val caiPrivacyControlCenterPatch = patch(
@@ -31,16 +31,37 @@ val caiPrivacyControlCenterPatch = patch(
             "CaiPrivacy HBC98 resource is missing from the patch bundle. Rebuild the patch package."
         )
 
-        val bundleBytes = GZIPInputStream(compressedBundle).use { it.readBytes() }
-        if (bundleBytes.size < 12 ||
-            bundleBytes[0] != 0xC6.toByte() ||
-            bundleBytes[1] != 0x1F.toByte() ||
-            bundleBytes[2] != 0xBC.toByte() ||
-            bundleBytes[3] != 0x03.toByte()
-        ) {
-            throw IllegalStateException("CaiPrivacy bundle failed the Hermes bytecode signature check.")
-        }
+        val targetBundle = resourceFile("assets/index.android.bundle")
+        GZIPInputStream(compressedBundle).use { input ->
+            val header = ByteArray(12)
+            var headerBytesRead = 0
+            while (headerBytesRead < header.size) {
+                val count = input.read(header, headerBytesRead, header.size - headerBytesRead)
+                if (count < 0) {
+                    throw IllegalStateException("CaiPrivacy HBC98 resource is truncated.")
+                }
+                headerBytesRead += count
+            }
 
-        resourceFile("assets/index.android.bundle").writeBytes(bundleBytes)
+            val magicMatches =
+                header[0] == 0xC6.toByte() &&
+                header[1] == 0x1F.toByte() &&
+                header[2] == 0xBC.toByte() &&
+                header[3] == 0x03.toByte()
+            val version =
+                (header[8].toInt() and 0xFF) or
+                ((header[9].toInt() and 0xFF) shl 8) or
+                ((header[10].toInt() and 0xFF) shl 16) or
+                ((header[11].toInt() and 0xFF) shl 24)
+
+            if (!magicMatches || version != 98) {
+                throw IllegalStateException("CaiPrivacy resource is not a valid Hermes HBC98 bundle.")
+            }
+
+            targetBundle.outputStream().buffered(64 * 1024).use { output ->
+                output.write(header)
+                input.copyTo(output, 64 * 1024)
+            }
+        }
     }
 }
