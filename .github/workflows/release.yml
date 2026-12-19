@@ -61,6 +61,26 @@ jobs:
           subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
 
+      - name: Verify CaiPrivacy HBC payload is embedded in the MPP
+        if: steps.release.outputs.new_release_published == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MPP="$(find patches/build/libs -maxdepth 1 -type f -name 'patches-*.mpp' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)"
+          test -n "$MPP"
+          unzip -l "$MPP" | grep -F 'caiprivacy/index.android.bundle.gz'
+          unzip -p "$MPP" caiprivacy/index.android.bundle.gz | gzip -t
+          echo "Verified CaiPrivacy HBC98 resource inside $MPP"
+
+      - name: Upload built Morphe patch bundle for inspection
+        if: steps.release.outputs.new_release_published == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: caiprivacy-mpp-build
+          path: patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+          retention-days: 14
+
       # Always verify compilation when semantic-release did not publish a release.
       # This covers non-main/dev branches, chore commits, docs commits, etc.
       - name: Verify project compiles
