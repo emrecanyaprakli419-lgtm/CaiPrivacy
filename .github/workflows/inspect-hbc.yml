@@ -1,0 +1,94 @@
+name: Inspect Character.AI HBC 98
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - ".github/workflows/inspect-hbc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Talaria HBC assembler
+        run: python -m pip install --disable-pip-version-check talaria
+
+      - name: Download exact Character.AI 1.17.4 base APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 \
+            --user-agent "Mozilla/5.0" \
+            "https://apkbog.com/go/?b=aHR0cHM6Ly9mczE2LmFwa2JvZy5jb20vc3RvcmFnZS8yMy8wMDYvODA1LzEwMDY4MDUvQ2hhcmFjdGVyLkFJLTEuMTcuNC5hcGs%2Fcz1aZmpBMnZnY01OazFwUFlnU01LOUdnJmU9MTc5NzgwNzkyOCZsYW5nPWVuJmFwa19pZD0xMTU4MjgzJnByZW1pdW1fc3BlZWQ9MA%3D%3D&file_id=3549464" \
+            --output character-ai-1.17.4.apk
+          echo "305be7f79bc9db9e41a591a8c118f38c04778c105636db45be0321fed2b14d30  character-ai-1.17.4.apk" | sha256sum --check
+
+      - name: Extract Hermes bundle and disassemble HBC 98
+        run: |
+          set -euo pipefail
+          unzip -p character-ai-1.17.4.apk assets/index.android.bundle > index.android.bundle
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("index.android.bundle")
+          b = p.read_bytes()
+          if len(b) < 8 or b[:4] != b"\xc6\x1f\xbc\x03":
+              raise SystemExit("Unexpected Hermes bundle header")
+          version = int.from_bytes(b[4:8], "little")
+          print(f"Hermes bundle bytes={len(b)} HBC={version}")
+          if version != 98:
+              raise SystemExit(f"Expected HBC 98, got {version}")
+          PY
+          talaria disasm index.android.bundle hbc-workspace
+
+      - name: Summarize likely settings functions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          src = Path("hbc-workspace/tasm/functions.tasm").read_text(errors="replace")
+          lines = src.splitlines()
+          terms = ("ProfileSettings", "ProfileSettingsV2", "data-privacy", "chat-customization",
+                   "app-theme", "handleSetChatColors", "handleSetWallpaper", "Linking",
+                   "openURL", "navigation", "Settings")
+          hits = []
+          current = []
+          for line in lines:
+              if line.startswith(".function "):
+                  current = [line]
+              elif current:
+                  current.append(line)
+              if current and line.strip() == ".end function":
+                  block = "\n".join(current)
+                  matched = [t for t in terms if t.lower() in block.lower()]
+                  if matched:
+                      hits.append((matched, block))
+                  current = []
+          out = ["# Candidate HBC functions", f"Total candidates: {len(hits)}"]
+          for i, (matched, block) in enumerate(hits):
+              out += [f"\n## Candidate {i+1}: {', '.join(matched)}", block]
+          Path("settings-candidates.md").write_text("\n".join(out))
+          print("\n".join(out[:30]))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: characterai-hbc98-analysis
+          path: |
+            hbc-workspace/tasm/functions.tasm
+            hbc-workspace/strings.json
+            hbc-workspace/bundle.json
+            hbc-workspace/talaria.json
+            settings-candidates.md
+          if-no-files-found: error
+          retention-days: 7
