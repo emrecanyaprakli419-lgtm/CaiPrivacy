@@ -86,6 +86,6 @@ The supplied bundle header identifies **Hermes bytecode version 98 (HBC 98)**. T
 
 ## Current status
 
-**The app's settings architecture has been identified, but no in-app CaiPrivacy screen has been implemented yet.**
+**Implementation now exists on `dev`, pending CI and device verification.**
 
-The safe implementation gate is to identify a stable React Native/native bridge hook in the exact 1.17.4 bundle. A native screen without a working entry point is not sufficient, and a Morphe preference screen must not be mislabeled as an entry inside Character.AI Settings. No UI or runtime preference behavior is being claimed as complete.
+The implementation reuses the existing `DataPrivacy` navigation route and renames its Settings entry and NavBar title to `CaiPrivacy`. The data-privacy controls remain in place. The former legal-links section is replaced by an App settings section with links to the existing `AppThemeSettings`, `ChatCustomizationSettings`, and `AccessibilitySettings` routes. These are the host application's existing screens and persistence handlers; no fake CaiPrivacy switches are added. The patch is pinned to HBC98 and Character.AI 1.17.4. CI must validate assembly and the MPP payload; the app has not yet been smoke-tested on a physical device.
