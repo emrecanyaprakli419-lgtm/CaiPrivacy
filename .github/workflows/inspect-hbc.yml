@@ -87,7 +87,7 @@ jobs:
         with:
           name: characterai-hbc98-analysis
           path: |
-            hbc-workspace/tasm/functions.tasm
+            hbc-workspace/functions.tasm
             hbc-workspace/strings.json
             hbc-workspace/bundle.json
             hbc-workspace/talaria.json
