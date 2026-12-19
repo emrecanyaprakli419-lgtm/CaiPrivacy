@@ -67,8 +67,22 @@ Each runtime control must be connected to a verified renderer/state handler and 
 - Test cold start, warm navigation, process recreation, login, chat, history, voice/media, and original settings navigation.
 - Do not claim device validation until tested on a real installation.
 
+## Additional static inspection findings
+
+The supplied `assets/index.android.bundle` contains React Native/Hermes code and localization keys for the app's settings surfaces, including:
+
+- `ProfileSettings.screens.data-privacy`
+- `ProfileSettings.screens.app-theme`
+- `ProfileSettings.screens.accessibility`
+- `ProfileSettings.screens.chat-customization`
+- `ProfileSettingsV2`
+
+This confirms that the relevant settings UI is implemented in the React Native application layer, not as a conventional Android `PreferenceScreen` XML resource. The Morphe `settingsPatch` helper adds preferences to Morphe's own preference screen; it does not automatically insert a row into this React Native settings navigation.
+
+The bundle contains compiled Hermes bytecode. The strings above are localization/navigation identifiers, not a verified patch point. Replacing a string or editing an arbitrary byte offset would not reliably create a working screen or navigation action.
+
 ## Current status
 
-**Design and static integration audit started; no in-app CaiPrivacy screen has been implemented yet.**
+**The app's settings architecture has been identified, but no in-app CaiPrivacy screen has been implemented yet.**
 
-The next implementation gate is a reliable Settings navigation hook. The compiled Hermes bundle makes blind string replacement or offset-based bytecode edits too brittle for a privacy-focused patch. If no stable hook exists, use a clearly labeled Morphe settings entry as an interim interface rather than claiming it is inside Character.AI Settings.
+The safe implementation gate is to identify a stable React Native/native bridge hook in the exact 1.17.4 bundle. A native screen without a working entry point is not sufficient, and a Morphe preference screen must not be mislabeled as an entry inside Character.AI Settings. No UI or runtime preference behavior is being claimed as complete.
