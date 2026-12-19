@@ -58,7 +58,7 @@ for token in (
 ):
     if token not in fn and token != '"CaiPrivacy"':
         raise SystemExit(f"Round-trip check failed: missing {token}")
-if '"CaiPrivacy"' not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
+if '"CaiPrivacy                  "' not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
     raise SystemExit("Round-trip check failed: ProfileSettings entry label missing.")
 print("HBC98 round-trip validation passed.")
 PY
