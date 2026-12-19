@@ -33,7 +33,7 @@ Google Analytics default consent metadata is present with the following values s
 - `google_analytics_default_allow_ad_user_data`
 - `google_analytics_default_allow_ad_personalization_signals`
 
-These values are only the packaged defaults observed in this artifact. They do not prove that every SDK is inactive or that consent can never be changed at runtime.
+These values are only the packaged defaults observed in this artifact. Additional metadata is also present: `firebase_analytics_collection_enabled=false`, `firebase_analytics_collection_deactivated=false`, `google_analytics_adid_collection_enabled=true`, `google_analytics_ssaid_collection_enabled=true`, `google_analytics_automatic_screen_reporting_enabled=true`, `app_data_collection_default_enabled=true`, and `io.sentry.auto-init=false`. The mixed settings mean the manifest alone cannot establish which collection paths are active at runtime or whether the app changes them after startup.
 
 ## Bundled SDK evidence
 
@@ -61,6 +61,10 @@ The first patch removes only these manifest permissions:
 - `android.permission.ACCESS_ADSERVICES_AD_ID`
 
 It does not remove ad SDK classes, ad activities, analytics SDKs, network access, account flows, chat, safety, subscriptions or billing. It reduces access to advertising identifiers/measurement APIs; it is not a complete ad blocker or a no-telemetry guarantee.
+
+### Amplitude Engagement patch
+
+An opt-in patch is present for `MainApplication.initializeAmplitudeEngagement(Context, String): boolean`. Static DEX inspection confirms that this method has two local registers, so the early `false` return does not overwrite either input parameter. The patch is disabled by default and does not claim to disable the separate Amplitude analytics instance. It still requires a successful Morphe build and runtime smoke test.
 
 ## Not yet verified
 
