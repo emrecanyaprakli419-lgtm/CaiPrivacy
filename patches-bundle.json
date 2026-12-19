@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T23:10:36",
-  "description": "## [1.0.0-dev.4](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* install HBC assembler from its source repository ([7ccb46b](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/7ccb46bb684559c055114954415fe5eea4ea1049))\n* parse HBC version at the correct header offset ([f8d740a](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/f8d740af128736b5eb098036bbdc9cfb5cb7ef5c))\n* read HBC98 header and workspace paths correctly ([6e3acb9](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/6e3acb9c0066d215d586ce60226b9570da92c160))",
-  "download_url": "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/download/v1.0.0-dev.4/patches-1.0.0-dev.4.mpp",
+  "created_at": "2026-12-19T23:12:34",
+  "description": "## [1.0.0-dev.5](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* upload the actual Talaria workspace path ([baefc1e](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/baefc1e2bcb29174f1871929d9342b6543f24915))",
+  "download_url": "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/download/v1.0.0-dev.5/patches-1.0.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.0.0-dev.4"
+  "version": "1.0.0-dev.5"
 }
