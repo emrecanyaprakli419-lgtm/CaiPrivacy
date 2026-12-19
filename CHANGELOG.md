@@ -1,3 +1,21 @@
+## [1.0.0-dev.6](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-19)
+
+### ✨ New Features
+
+* add version-pinned CaiPrivacy hub bytecode patch ([44385c3](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/44385c3001aab4186388203a1d679038853add6c))
+* install CaiPrivacy Settings hub bundle ([679599d](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/679599dd934c5f6917ecb9119baaf4f1eec50881))
+
+### 🔧 Improvements
+
+* stream CaiPrivacy bundle into APK without large heap copy ([62c7480](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/62c74806efadffe8573b0c16d08ae3e0bcbd1e9f))
+
+### 🐛 Bug Fixes
+
+* keep CaiPrivacy label through TASM string validation ([6efbe50](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/6efbe50adc11c983496570b9011f0ebd011dc0a7))
+* preserve Hermes string width without null padding ([05415dd](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/05415dd94acef230c509d2cd1b113688e96b3b82))
+* validate padded CaiPrivacy Settings entry ([0aa2c9b](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/0aa2c9b852c677fa093d6795a50e5ac343bb24c7))
+* validate space-padded CaiPrivacy Hermes label ([7ac253f](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/7ac253fd8f465633b862e012abe8b5c403c37cbe))
+
 ## [1.0.0-dev.5](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.4...v1.0.0-dev.5) (2026-12-19)
 
 ### 🐛 Bug Fixes

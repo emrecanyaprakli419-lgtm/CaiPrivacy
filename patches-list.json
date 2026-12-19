@@ -1,7 +1,39 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0-dev.5",
+  "version": "1.0.0-dev.6",
   "patches": [
+    {
+      "name": "CaiPrivacy Control Center",
+      "description": "Adds CaiPrivacy to Character.AI Settings with shortcuts to app appearance and accessibility controls.",
+      "default": true,
+      "category": "Customization",
+      "compatiblePackages": [
+        {
+          "packageName": "ai.character.app",
+          "name": "Character.AI",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#6B5CE7",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.17.4",
+              "versionCodes": {
+                "ARM64_V8A": 162,
+                "ARMEABI_V7A": 162,
+                "X86_64": 162,
+                "X86": 162
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Disable Amplitude Engagement",
       "description": "Prevents the optional Amplitude Engagement SDK from initializing. Core chat and the separate analytics instance are not changed.",
