@@ -1,10 +1,11 @@
-name: Inspect Character.AI HBC 98
+name: Inspect and assemble Character.AI HBC 98
 
 on:
   push:
     branches: [dev]
     paths:
       - ".github/workflows/inspect-hbc.yml"
+      - "tools/**"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -24,44 +25,18 @@ jobs:
       - name: Install Talaria HBC assembler
         run: python -m pip install --disable-pip-version-check --force-reinstall git+https://github.com/tuvior/Talaria.git@main
 
-      - name: Download exact Character.AI 1.17.4 base APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 2 \
-            --user-agent "Mozilla/5.0" \
-            "https://apkbog.com/go/?b=aHR0cHM6Ly9mczE2LmFwa2JvZy5jb20vc3RvcmFnZS8yMy8wMDYvODA1LzEwMDY4MDUvQ2hhcmFjdGVyLkFJLTEuMTcuNC5hcGs%2Fcz1aZmpBMnZnY01OazFwUFlnU01LOUdnJmU9MTc5NzgwNzkyOCZsYW5nPWVuJmFwa19pZD0xMTU4MjgzJnByZW1pdW1fc3BlZWQ9MA%3D%3D&file_id=3549464" \
-            --output character-ai-1.17.4.apk
-          echo "305be7f79bc9db9e41a591a8c118f38c04778c105636db45be0321fed2b14d30  character-ai-1.17.4.apk" | sha256sum --check
+      - name: Patch and round-trip validate Character.AI HBC 98
+        run: bash tools/build_characterai_hbc98.sh build/characterai-hbc98
 
-      - name: Extract Hermes bundle and disassemble HBC 98
-        run: |
-          set -euo pipefail
-          unzip -p character-ai-1.17.4.apk assets/index.android.bundle > index.android.bundle
-          python - <<'PY'
-          from pathlib import Path
-          p = Path("index.android.bundle")
-          b = p.read_bytes()
-          if len(b) < 12:
-              raise SystemExit("Hermes bundle is too short")
-          magic = int.from_bytes(b[:8], "little")
-          version = int.from_bytes(b[8:12], "little")
-          print(f"Hermes bundle bytes={len(b)} magic=0x{magic:016x} HBC={version}")
-          if version != 98:
-              raise SystemExit(f"Expected HBC 98, got {version}")
-          PY
-          talaria disasm index.android.bundle hbc-workspace
-
-      - name: Summarize likely settings functions
+      - name: Summarize audited settings functions
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
-          src = Path("hbc-workspace/functions.tasm").read_text(errors="replace")
+          src = Path("build/characterai-hbc98/hbc-workspace/functions.tasm").read_text(errors="replace")
           lines = src.splitlines()
           terms = ("ProfileSettings", "ProfileSettingsV2", "data-privacy", "chat-customization",
-                   "app-theme", "handleSetChatColors", "handleSetWallpaper", "Linking",
-                   "openURL", "navigation", "Settings")
+                   "app-theme", "accessibility", "SettingItem", "DataPrivacyScreen")
           hits = []
           current = []
           for line in lines:
@@ -71,26 +46,26 @@ jobs:
                   current.append(line)
               if current and line.strip() == ".end function":
                   block = "\n".join(current)
-                  matched = [t for t in terms if t.lower() in block.lower()]
+                  matched = [term for term in terms if term.lower() in block.lower()]
                   if matched:
                       hits.append((matched, block))
                   current = []
           out = ["# Candidate HBC functions", f"Total candidates: {len(hits)}"]
           for i, (matched, block) in enumerate(hits):
               out += [f"\n## Candidate {i+1}: {', '.join(matched)}", block]
-          Path("settings-candidates.md").write_text("\n".join(out))
+          Path("build/characterai-hbc98/settings-candidates.md").write_text("\n".join(out))
           print("\n".join(out[:30]))
           PY
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: characterai-hbc98-analysis
+          name: caiprivacy-hbc98-roundtrip
           path: |
-            hbc-workspace/functions.tasm
-            hbc-workspace/strings.json
-            hbc-workspace/bundle.json
-            hbc-workspace/talaria.json
-            settings-candidates.md
+            build/characterai-hbc98/index.android.bundle.patched
+            build/characterai-hbc98/hbc-workspace/functions.tasm
+            build/characterai-hbc98/verify-workspace/functions.tasm
+            build/characterai-hbc98/settings-candidates.md
+            patches/src/main/resources/caiprivacy/index.android.bundle.gz
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 14
