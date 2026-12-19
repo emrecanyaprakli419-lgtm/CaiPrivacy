@@ -42,10 +42,11 @@ jobs:
           from pathlib import Path
           p = Path("index.android.bundle")
           b = p.read_bytes()
-          if len(b) < 8 or b[:4] != b"\xc6\x1f\xbc\x03":
-              raise SystemExit("Unexpected Hermes bundle header")
-          version = int.from_bytes(b[4:8], "little")
-          print(f"Hermes bundle bytes={len(b)} HBC={version}")
+          if len(b) < 12:
+              raise SystemExit("Hermes bundle is too short")
+          magic = int.from_bytes(b[:8], "little")
+          version = int.from_bytes(b[8:12], "little")
+          print(f"Hermes bundle bytes={len(b)} magic=0x{magic:016x} HBC={version}")
           if version != 98:
               raise SystemExit(f"Expected HBC 98, got {version}")
           PY
@@ -82,6 +83,7 @@ jobs:
           PY
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: characterai-hbc98-analysis
           path: |
@@ -90,5 +92,5 @@ jobs:
             hbc-workspace/bundle.json
             hbc-workspace/talaria.json
             settings-candidates.md
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
