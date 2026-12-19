@@ -56,7 +56,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
-          src = Path("hbc-workspace/tasm/functions.tasm").read_text(errors="replace")
+          src = Path("hbc-workspace/functions.tasm").read_text(errors="replace")
           lines = src.splitlines()
           terms = ("ProfileSettings", "ProfileSettingsV2", "data-privacy", "chat-customization",
                    "app-theme", "handleSetChatColors", "handleSetWallpaper", "Linking",
