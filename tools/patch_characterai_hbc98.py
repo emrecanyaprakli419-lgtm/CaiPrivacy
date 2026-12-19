@@ -92,6 +92,12 @@ def patch_workspace(workspace: Path) -> None:
     target[0]["value"] = "CaiPrivacy"
 
     source = functions_path.read_text(encoding="utf-8")
+    old_key_reference = 's@86597 "ProfileSettings.data-privacy"'
+    if source.count(old_key_reference) != 2:
+        raise SystemExit("Refusing to patch: expected the Settings row and screen title to share string 86597.")
+    # Keep the inline TASM string operands in sync with strings.json. Talaria
+    # treats those inline values as authoritative when rebuilding the bundle.
+    source = source.replace(old_key_reference, 's@86597 "CaiPrivacy"')
     begin = source.find(f".function @{TARGET_FUNCTION}\n")
     if begin < 0:
         raise SystemExit("Refusing to patch: DataPrivacyScreen function was not found.")
