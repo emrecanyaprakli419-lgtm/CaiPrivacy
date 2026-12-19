@@ -1,0 +1,74 @@
+# CaiPrivacy in-app settings design
+
+## Goal
+
+Add a `CaiPrivacy` entry to Character.AI's own Settings screen. Selecting it must open a dedicated settings surface inside the app, not merely the Morphe Manager patch-selection screen.
+
+Target baseline: Character.AI 1.17.4 (version code 162), package `ai.character.app`.
+
+## Required user experience
+
+### Entry point
+
+- A visible row named **CaiPrivacy** in the app's existing Settings screen.
+- A shield/settings icon consistent with the host app.
+- Selecting the row opens the CaiPrivacy control center.
+- Back navigation returns to the original Settings screen.
+- The feature must not replace or break existing settings rows.
+
+### Control center sections
+
+#### Privacy
+
+- Advertising identifier reduction: build-time status, read-only after installation.
+- Amplitude Engagement: build-time status, read-only after installation.
+- Screenshot protection: build-time status, read-only after installation.
+- Future runtime privacy controls only after their exact app-owned call paths are audited.
+
+#### Appearance
+
+- Theme preset and accent color.
+- Chat wallpaper/background.
+- Chat color/bubble preset.
+- Animation reduction.
+- Text scale/readability.
+
+Each runtime control must be connected to a verified renderer/state handler and persist its value across process restarts. A control must not be displayed as functional until its behavior is implemented.
+
+#### About and reset
+
+- CaiPrivacy version and supported host-app version.
+- Reset CaiPrivacy runtime preferences.
+- Explain which settings require rebuilding/repatching the APK.
+
+## Technical findings
+
+- The inspected APK is React Native with a compiled Hermes bundle and contains native Android code.
+- The Hermes bundle contains identifiers such as `handleSetChatColors` and `handleSetWallpaper`. These are leads only; they do not prove the complete state flow or a safe hook.
+- Morphe's shared settings framework can add preference screens to Morphe-integrated applications. That mechanism alone does not automatically add a row to Character.AI's own React Native Settings screen.
+- The existing CaiPrivacy project is a Morphe patch bundle. Its current patch module does not yet contain a verified Character.AI settings-screen fingerprint or a runtime preference bridge.
+
+## Implementation sequence
+
+1. Identify the actual Character.AI Settings navigation component and the native/React Native boundary from the exact 1.17.4 bundle.
+2. Identify a stable, version-specific hook that can add a CaiPrivacy row without rewriting arbitrary Hermes bytecode.
+3. Add a native CaiPrivacy screen/bridge with a small, versioned preference store.
+4. Wire the row to the screen and verify back navigation, process recreation and preference persistence.
+5. Map each appearance setting from UI control to state persistence and renderer before enabling it.
+6. Add runtime privacy switches only where the app exposes a safe runtime control. Keep build-time manifest/DEX patches clearly marked as build-time.
+7. Add compatibility fingerprints and fail closed for any unrecognized app version.
+
+## Safety and reliability requirements
+
+- No blanket network blocking or broad SDK removal.
+- Do not alter authentication, chat transport, moderation/safety, media, voice, subscriptions or billing.
+- No fake toggles: every visible switch must change a verified behavior.
+- Keep unknown or unsupported app versions unsupported.
+- Test cold start, warm navigation, process recreation, login, chat, history, voice/media, and original settings navigation.
+- Do not claim device validation until tested on a real installation.
+
+## Current status
+
+**Design and static integration audit started; no in-app CaiPrivacy screen has been implemented yet.**
+
+The next implementation gate is a reliable Settings navigation hook. The compiled Hermes bundle makes blind string replacement or offset-based bytecode edits too brittle for a privacy-focused patch. If no stable hook exists, use a clearly labeled Morphe settings entry as an interim interface rather than claiming it is inside Character.AI Settings.
