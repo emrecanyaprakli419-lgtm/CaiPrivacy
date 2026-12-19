@@ -1,3 +1,11 @@
+## [1.0.0-dev.4](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* install HBC assembler from its source repository ([7ccb46b](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/7ccb46bb684559c055114954415fe5eea4ea1049))
+* parse HBC version at the correct header offset ([f8d740a](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/f8d740af128736b5eb098036bbdc9cfb5cb7ef5c))
+* read HBC98 header and workspace paths correctly ([6e3acb9](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/6e3acb9c0066d215d586ce60226b9570da92c160))
+
 ## [1.0.0-dev.3](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-19)
 
 ### ✨ New Features
