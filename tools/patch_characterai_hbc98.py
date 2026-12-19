@@ -83,13 +83,13 @@ def patch_workspace(workspace: Path) -> None:
     target = [item for item in strings if item.get("id") == TARGET_STRING]
     if len(target) != 1 or target[0].get("value") not in (
         EXPECTED_STRING,
-        "CaiPrivacy",
+        "CaiPrivacy                  ",
     ):
         raise SystemExit(
             "Refusing to patch: string 86597 no longer matches the audited "
             "ProfileSettings.data-privacy entry."
         )
-    target[0]["value"] = "CaiPrivacy"
+    target[0]["value"] = "CaiPrivacy                  "
 
     source = functions_path.read_text(encoding="utf-8")
     old_key_reference = 's@86597 "ProfileSettings.data-privacy"'
@@ -97,7 +97,7 @@ def patch_workspace(workspace: Path) -> None:
         raise SystemExit("Refusing to patch: expected the Settings row and screen title to share string 86597.")
     # Keep the inline TASM string operands in sync with strings.json. Talaria
     # treats those inline values as authoritative when rebuilding the bundle.
-    source = source.replace(old_key_reference, 's@86597 "CaiPrivacy"')
+    source = source.replace(old_key_reference, 's@86597 "CaiPrivacy                  "')
     begin = source.find(f".function @{TARGET_FUNCTION}\n")
     if begin < 0:
         raise SystemExit("Refusing to patch: DataPrivacyScreen function was not found.")
