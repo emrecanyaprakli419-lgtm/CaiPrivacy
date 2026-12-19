@@ -49,6 +49,20 @@ The inspected bundle contains identifiers such as `handleSetChatColors` and `han
 
 No theme, wallpaper or animation patch is currently implemented.
 
+## Phase 3.5 — CaiPrivacy settings entry and control center
+
+- [x] Define the required in-app CaiPrivacy settings experience and implementation gates.
+- [x] Confirm that Morphe's generic preference framework does not by itself add a row to Character.AI's own React Native Settings screen.
+- [ ] Map the exact Character.AI 1.17.4 Settings navigation component and native/React Native boundary.
+- [ ] Identify a stable, version-specific insertion hook; reject brittle Hermes bytecode offset/string replacement.
+- [ ] Add a CaiPrivacy entry and dedicated screen with persistent runtime preferences.
+- [ ] Connect each appearance control to a verified state handler and renderer.
+- [ ] Clearly label build-time patch status separately from runtime toggles.
+
+Design specification: [CAIPRIVACY_SETTINGS_DESIGN.md](CAIPRIVACY_SETTINGS_DESIGN.md).
+
+**Current status:** design and static audit started. No in-app settings screen or runtime preference controls are implemented yet.
+
 ## Phase 4 — quality of life
 
 - [ ] Reduced-distraction mode.
