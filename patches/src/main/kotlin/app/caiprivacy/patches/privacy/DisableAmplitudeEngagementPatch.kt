@@ -3,7 +3,7 @@ package app.caiprivacy.patches.privacy
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.caiprivacy.patches.shared.Constants.CHARACTER_AI_1_17_4
+import app.caiprivacy.patches.characterAi1174
 
 /**
  * This only targets the app-owned Amplitude Engagement initializer.
@@ -25,7 +25,7 @@ val disableAmplitudeEngagementPatch = patch(
     description = "Prevents the optional Amplitude Engagement SDK from initializing. Core chat and the separate analytics instance are not changed.",
     default = false
 ) {
-    compatibleWith(CHARACTER_AI_1_17_4)
+    compatibleWith(characterAi1174)
 
     execute {
         // The audited 1.17.4 method has two local registers before its parameters.
