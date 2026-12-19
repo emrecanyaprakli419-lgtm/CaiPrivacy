@@ -72,4 +72,12 @@ An opt-in patch is present for `MainApplication.initializeAmplitudeEngagement(Co
 - Ad rendering locations and the active SDK mediation path have not yet been confirmed by runtime tracing.
 - No Hermes bytecode has been rewritten.
 - Theme, wallpaper and animation modifications have not yet been implemented.
-- The generated Morphe bundle must pass the repository's Android build before it can be considered build-verified.
+- The `v1.0.0-dev.3` release workflow completed successfully and published a 39,033-byte `.mpp` bundle. This verifies the CI build/package path for the included patch set, but not installation or runtime behavior on a device.
+
+
+## Release verification update
+
+- Published development release: `v1.0.0-dev.3`.
+- CI workflow: completed successfully for commit `9c79591d30a2b170d29c3a7fe3f976512dea9e08`.
+- Published asset: `patches-1.0.0-dev.3.mpp`.
+- Runtime installation and behavior remain unverified.
