@@ -2,27 +2,52 @@
 
 **Independent community patch project for Character.AI Android.** CaiPrivacy is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
 
-CaiPrivacy's priorities are privacy first, a cleaner interface second, and thoughtful visual customization third. The project is built on the Morphe Patches template and targets the official Android package `ai.character.app`.
+CaiPrivacy prioritizes privacy first, careful ad/promotion cleanup second, and visual customization third. It is built on the Morphe Patches framework and currently targets the official Android package `ai.character.app`.
 
-## Project goals
+## Current development release
 
-- **Privacy controls:** audit app components and SDK initialization, then disable only verified non-essential analytics or tracking paths where safe and technically supported.
-- **Ad and promotion cleanup:** identify actual ad placements and promotional UI in each supported app version. Preserve sign-in, chat delivery, media, safety systems, and core service requests.
-- **Appearance:** explore configurable accent colors, chat surfaces, backgrounds, typography, and interface density where the app's implementation allows it.
-- **Motion:** optional reduced-motion mode and carefully scoped transition/animation adjustments.
-- **Quality of life:** readability options, distraction reduction, and sensible performance defaults.
+**Version:** `v1.0.0-dev.2`  
+**Supported app build:** Character.AI `1.17.4` (version code `162`, APKM)
+
+The development bundle contains:
+
+| Patch | Default | Effect |
+|---|---:|---|
+| Reduce Advertising Identifiers | On | Removes Android advertising ID and Privacy Sandbox advertising permissions. |
+| Protect Chat Screens | Off | Optionally applies Android `FLAG_SECURE` to block ordinary screenshots, screen recording and recent-app previews. |
+
+The screenshot-protection patch is opt-in because it can prevent useful screenshots and recordings.
+
+**Important:** CaiPrivacy does not yet remove every in-app ad. The current privacy patch narrows access to advertising identifiers; it does not remove ad SDKs, block ad requests, or guarantee zero telemetry. The exact ad-rendering paths still need to be verified before a safe ad-display patch can be released.
+
+No separate custom-theme, wallpaper, or animation patch has been released yet. The inspected app bundle already contains chat-color and wallpaper handlers; CaiPrivacy will only extend those paths after checking existing permissions and entitlement behavior.
+
+## Install the development bundle
+
+1. Open the [v1.0.0-dev.2 release](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/tag/v1.0.0-dev.2).
+2. Add this repository as a patch source in Morphe Manager.
+3. Enable pre-releases for the source to receive development builds.
+4. Apply the patches only to the supported Character.AI `1.17.4` (162) package.
+
+Do not apply this bundle to another app version. Compatibility is intentionally restricted until a new APK build is audited.
+
+## Project roadmap
+
+- **Privacy:** audit SDK initialization and remove only verified, non-essential advertising/measurement access without disrupting login, chat, media, safety or billing.
+- **Ads and promotions:** identify actual banner/interstitial UI and distinguish ordinary ads from rewarded ads and subscription flows.
+- **Appearance:** explore accent colors, chat surfaces, custom backgrounds, typography and interface density where supported by the app's actual UI.
+- **Motion:** evaluate reduced-motion and transition controls while respecting Android accessibility settings.
+- **Quality of life:** readability, distraction reduction and sensible performance defaults.
+
+See [FEATURE_PLAN.md](docs/FEATURE_PLAN.md) and [APK_AUDIT_1.17.4.md](docs/APK_AUDIT_1.17.4.md) for implementation details and evidence.
 
 ## Important limitations
 
-A patch is not a system-wide firewall. It can only change behavior that is present in the target app and matched by a verified fingerprint. Character.AI updates may change class names, methods, resources, or UI frameworks; compatibility must be checked per app version.
+A Morphe patch changes only code/resources that match a verified fingerprint. Character.AI updates can change classes, methods, resources and UI frameworks, so compatibility must be checked per app version.
 
-CaiPrivacy will not bypass subscriptions, paid features, rate limits, authentication, or access controls. It will not block arbitrary domains or modify chat contents. No feature is described as working until its implementation has been built and tested against a compatible APK.
+CaiPrivacy will not bypass subscriptions, paid features, reward entitlements, rate limits, authentication, age restrictions, safety controls or other access controls. It will not block arbitrary domains or modify private chat contents. SDK code being bundled does not by itself prove that the SDK is initialized or sending data.
 
-## Status
-
-<sub>Early development — no functional Character.AI patches have been released yet.</sub>
-
-See [FEATURE_PLAN.md](docs/FEATURE_PLAN.md) for the implementation plan and [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for patch development details.
+The CI build for `v1.0.0-dev.2` succeeded and generated the Morphe bundle. **No on-device functional test has been performed yet.** Treat this as an early development build.
 
 ## Build
 
@@ -36,15 +61,8 @@ The generated bundle is written to `patches/build/libs/`.
 
 ## Contributing and reporting
 
-When reporting a problem, include:
-- Character.AI app version and version code
-- Android version and device architecture
-- Morphe Manager version
-- Exact steps to reproduce
-- Relevant logs with account identifiers, tokens, chat contents, and other personal data removed
-
-Do not upload private conversations, authentication tokens, or personal data.
+When reporting an issue, include the Character.AI app version and version code, Android version, device architecture, Morphe Manager version, and exact reproduction steps. Remove account identifiers, tokens, private chat contents and other personal data from logs.
 
 ## License
 
-See [LICENSE](LICENSE). Morphe is a separate project; this repository is an independent patch project.
+See [LICENSE](LICENSE). This repository is an independent patch project.
