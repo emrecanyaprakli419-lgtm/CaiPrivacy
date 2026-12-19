@@ -81,6 +81,9 @@ This confirms that the relevant settings UI is implemented in the React Native a
 
 The bundle contains compiled Hermes bytecode. The strings above are localization/navigation identifiers, not a verified patch point. Replacing a string or editing an arbitrary byte offset would not reliably create a working screen or navigation action.
 
+The supplied bundle header identifies **Hermes bytecode version 98 (HBC 98)**. This matters because a working integration requires a version-98-aware disassembler/assembler and a verified function-level change, followed by a round-trip and runtime launch test. A string-table match alone cannot establish the navigation callback or safely add a route. The current patch project has no Hermes 98 transformation pipeline, and this environment does not have a compatible assembler available. Therefore no speculative bytecode edit was committed.
+
+
 ## Current status
 
 **The app's settings architecture has been identified, but no in-app CaiPrivacy screen has been implemented yet.**
