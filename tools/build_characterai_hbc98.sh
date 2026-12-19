@@ -43,14 +43,14 @@ import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
 strings = json.loads((p / "strings.json").read_text())
 s = next((x["value"] for x in strings if x["id"] == 86597), None)
-if s != "CaiPrivacy":
+if s is None or s.rstrip() != "CaiPrivacy":
     raise SystemExit("Round-trip check failed: CaiPrivacy label missing.")
 tasm = (p / "functions.tasm").read_text()
 start = tasm.find(".function @36433\n")
 end = tasm.find(".end function", start)
 fn = tasm[start:end]
 for token in (
-    '"CaiPrivacy"',
+    '"CaiPrivacy                  "',
     '"ProfileSettings.app-settings"',
     '"ProfileSettings.app-theme"',
     '"ProfileSettings.chat-customization"',
