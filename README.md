@@ -91,8 +91,8 @@ To develop and release your Patches using this template:
 
 ## 🤖 AI issue triage
 
-The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses a free [OpenRouter](https://openrouter.ai)
-AI model to help with new issues:
+The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses configurable AI models through [OpenRouter](https://openrouter.ai)
+to help with new issues. The repository can be configured to use free or paid models; the selected model is controlled by the `OPENROUTER_MODEL` repository variable:
 
 - It rewrites titles that do not match the issue text, as `bug:`, `feat:` or `question:`.
 - It closes issues without enough information to act on, and asks the author for the missing details.
@@ -115,7 +115,7 @@ All are optional repository **variables** (Settings > Secrets and variables > Ac
 
 | Variable | Description |
 |---|---|
-| `OPENROUTER_MODEL` | The [model](https://openrouter.ai/models?q=free) to use. To add fallbacks, separate multiple models with commas. The default models are listed in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js). |
+| `OPENROUTER_MODEL` | The OpenRouter model or comma-separated fallback models to use. Free and paid models are supported. If unset, the fallback list in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js) is used. |
 | `ISSUE_TRIAGE_MODE` | Set to `dry-run` to only show the planned changes in the summary of each run. The AI is still used. |
 | `ISSUE_TRIAGE_INCLUDE_MAINTAINERS` | Set to `true` to also triage issues of the repo owner, members and collaborators, which are skipped by default. Useful for testing. |
 
@@ -123,13 +123,11 @@ To triage an issue again, such as after a failed run, use Actions > Issue triage
 
 ### Limits and privacy
 
-- OpenRouter [limits free models](https://openrouter.ai/docs/api/reference/limits) to 20 requests per minute and
-  50 per day, or 1000 per day after buying at least $10 of credits. An issue normally uses one request,
-  plus one for each time it is checked again. Failed requests are retried with the fallback models.
-- Free models come and go. If runs start to fail, set `OPENROUTER_MODEL` to another model.
-- The text of issues is sent to OpenRouter and to the provider of the model, which may log it or use it
-  for training. Your OpenRouter [privacy settings](https://openrouter.ai/settings/privacy) must allow the
-  providers of the free models.
+- Request limits, pricing and availability depend on the selected model and your OpenRouter account. An issue normally uses one request,
+  plus one for each time it is checked again. Failed requests are retried with the configured fallback models.
+- Model availability can change. If runs start to fail, set `OPENROUTER_MODEL` to another supported model.
+- The text of issues is sent to OpenRouter and the selected model provider, which may log it or use it
+  for training. Review the applicable OpenRouter and provider privacy settings before enabling this workflow.
 
 
 <!-- The patches end tag is intentionally placed here so the first release will clean up 
