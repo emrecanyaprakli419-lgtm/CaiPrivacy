@@ -13,10 +13,10 @@ This is a separate Android application used to validate the Beluga's Patches set
 
 ## Build
 
-From the repository root, with JDK 17 and Android SDK 36 installed:
+From the `test-app` directory, with JDK 17, Gradle 8.13, and Android SDK 36 installed:
 
 ```bash
-./gradlew -p test-app :app:assembleDebug
+gradle :app:assembleDebug
 ```
 
 The debug APK is produced at `test-app/app/build/outputs/apk/debug/app-debug.apk`.
