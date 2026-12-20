@@ -46,7 +46,7 @@ Each runtime control must be connected to a verified renderer/state handler and 
 - The inspected APK is React Native with a compiled Hermes bundle and contains native Android code.
 - The Hermes bundle contains identifiers such as `handleSetChatColors` and `handleSetWallpaper`. These are leads only; they do not prove the complete state flow or a safe hook.
 - Morphe's shared settings framework can add preference screens to Morphe-integrated applications. That mechanism alone does not automatically add a row to Character.AI's own React Native Settings screen.
-- The existing Beluga's Patches project is a Morphe patch bundle. Its current patch module does not yet contain a verified Character.AI settings-screen fingerprint or a runtime preference bridge.
+- The Beluga's Patches project is a Morphe patch bundle. The current implementation adds a Settings entry by transforming the version-pinned HBC98 React Native bundle and reuses the registered DataPrivacy route as its control center. It does not add a separate runtime preference bridge.
 
 ## Implementation sequence
 
@@ -81,7 +81,7 @@ This confirms that the relevant settings UI is implemented in the React Native a
 
 The bundle contains compiled Hermes bytecode. The strings above are localization/navigation identifiers, not a verified patch point. Replacing a string or editing an arbitrary byte offset would not reliably create a working screen or navigation action.
 
-The supplied bundle header identifies **Hermes bytecode version 98 (HBC 98)**. This matters because a working integration requires a version-98-aware disassembler/assembler and a verified function-level change, followed by a round-trip and runtime launch test. A string-table match alone cannot establish the navigation callback or safely add a route. The current patch project has no Hermes 98 transformation pipeline, and this environment does not have a compatible assembler available. Therefore no speculative bytecode edit was committed.
+The supplied bundle header identifies **Hermes bytecode version 98 (HBC 98)**. This matters because a working integration requires a version-98-aware disassembler/assembler and a verified function-level change, followed by a round-trip and runtime launch test. A string-table match alone cannot establish the navigation callback or safely add a route. The current project includes a Hermes HBC98 transformation pipeline using Talaria. The transformation is round-trip validated in CI; this is still not a substitute for an on-device smoke test.
 
 
 ## Current status

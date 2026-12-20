@@ -1,68 +1,68 @@
 # Beluga's Patches
 
-**Independent community patch project for Character.AI Android.** Beluga's Patches is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
+**Beluga's Patches** is an independent, privacy-focused Morphe patch project for the Character.AI Android app. It aims to reduce unnecessary advertising/measurement exposure and provide a carefully integrated in-app place for privacy and appearance-related controls.
 
-Beluga's Patches prioritizes privacy first, careful ad/promotion cleanup second, and visual customization third. It is built on the Morphe Patches framework and currently targets the official Android package `ai.character.app`.
+This is a community project. It is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
 
-## Current development release
+## What this project does
 
-**Version:** `v1.0.0-dev.2`  
-**Supported app build:** Character.AI `1.17.4` (version code `162`, APKM)
+The current development target is the official Android package `ai.character.app`, specifically Character.AI **1.17.4 (version code 162)**.
 
-The development bundle contains:
+The `dev` branch currently contains these patch areas:
 
-| Patch | Default | Effect |
-|---|---:|---|
-| Reduce Advertising Identifiers | On | Removes Android advertising ID and Privacy Sandbox advertising permissions. |
-| Protect Chat Screens | Off | Optionally applies Android `FLAG_SECURE` to block ordinary screenshots, screen recording and recent-app previews. |
-
-The screenshot-protection patch is opt-in because it can prevent useful screenshots and recordings.
-
-**Important:** Beluga's Patches does not yet remove every in-app ad. The current privacy patch narrows access to advertising identifiers; it does not remove ad SDKs, block ad requests, or guarantee zero telemetry. The exact ad-rendering paths still need to be verified before a safe ad-display patch can be released.
-
-No separate custom-theme, wallpaper, or animation patch has been released yet. The inspected app bundle already contains chat-color and wallpaper handlers; Beluga's Patches will only extend those paths after checking existing permissions and entitlement behavior.
-
-## Install the development bundle
-
-1. Open the [v1.0.0-dev.2 release](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/tag/v1.0.0-dev.2).
-2. Add this repository as a patch source in Morphe Manager.
-3. Enable pre-releases for the source to receive development builds.
-4. Apply the patches only to the supported Character.AI `1.17.4` (162) package.
-
-Do not apply this bundle to another app version. Compatibility is intentionally restricted until a new APK build is audited.
-
-## Project roadmap
-
-- **Privacy:** audit SDK initialization and remove only verified, non-essential advertising/measurement access without disrupting login, chat, media, safety or billing.
-- **Ads and promotions:** identify actual banner/interstitial UI and distinguish ordinary ads from rewarded ads and subscription flows.
-- **Appearance:** explore accent colors, chat surfaces, custom backgrounds, typography and interface density where supported by the app's actual UI.
-- **Motion:** evaluate reduced-motion and transition controls while respecting Android accessibility settings.
-- **Quality of life:** readability, distraction reduction and sensible performance defaults.
-
-See [FEATURE_PLAN.md](docs/FEATURE_PLAN.md) and [APK_AUDIT_1.17.4.md](docs/APK_AUDIT_1.17.4.md) for implementation details and evidence.
+- **Advertising identifier reduction:** removes Android advertising ID and Privacy Sandbox advertising permissions from the patched app.
+- **Amplitude Engagement control:** an opt-in build-time patch that skips the app-owned Amplitude Engagement initializer. The separate Amplitude analytics instance is not covered.
+- **Screenshot protection:** an optional Android `FLAG_SECURE` patch to block ordinary screenshots, screen recording and recent-app previews. This can also block legitimate captures.
+- **Beluga's Patches in-app entry:** adds a Beluga's Patches row to Character.AI Settings and reuses the app's existing Data Privacy screen as its control center.
+- **Appearance and accessibility shortcuts:** the control center links to the host app's existing theme, chat-customization and accessibility screens. These are existing Character.AI controls; they are not newly implemented Beluga's Patches toggles.
 
 ## Important limitations
 
-A Morphe patch changes only code/resources that match a verified fingerprint. Character.AI updates can change classes, methods, resources and UI frameworks, so compatibility must be checked per app version.
+- This project does **not** currently guarantee removal of every in-app advertisement.
+- It does not blanket-block network domains or remove all analytics SDKs.
+- Appearance shortcuts open existing Character.AI settings. New independent theme, wallpaper, animation or typography controls have not yet been implemented.
+- Build-time patches are not runtime switches. A setting that requires rebuilding/repatching is documented as such.
+- Compatibility is intentionally restricted to Character.AI 1.17.4 (162) until another app version is inspected and validated.
+- CI checks establish build/packaging integrity, not successful operation on a physical device. Do not treat the project as device-tested until a real installation has been smoke-tested.
 
-Beluga's Patches will not bypass subscriptions, paid features, reward entitlements, rate limits, authentication, age restrictions, safety controls or other access controls. It will not block arbitrary domains or modify private chat contents. SDK code being bundled does not by itself prove that the SDK is initialized or sending data.
+## Why the Morphe .mpp is much smaller than the original app
 
-The CI build for `v1.0.0-dev.2` succeeded and generated the Morphe bundle. **No on-device functional test has been performed yet.** Treat this as an early development build.
+A Morphe `.mpp` is a **patch bundle**, not a replacement Character.AI APK/APKM. The original app remains the installation base. The patch package contains patch definitions and only the resources needed to modify the target app. Therefore, a 13 MB patch bundle can be valid even when the original APKM is around 190 MB.
 
-## Build
+The size difference alone does not prove that the patch is complete. The build workflow checks that the compressed Hermes HBC98 bundle is embedded and valid, and compiles the patch module. The actual patch still needs to be applied to the exact supported app version and tested on-device.
 
-Use the Morphe patch development environment and run:
+## Build and compatibility
+
+- Patch framework: Morphe Patches
+- Android application ID: `ai.character.app`
+- Supported baseline: Character.AI 1.17.4, version code 162
+- React Native JavaScript bundle: Hermes bytecode version 98 (HBC98)
+
+The HBC98 transformation is version-pinned. The build script disassembles, patches, reassembles and round-trip validates the bundle before it is packaged into the Morphe patch.
+
+Build locally with:
 
 ```bash
-./gradlew buildAndroid
+./gradlew :patches:buildAndroid
 ```
 
-The generated bundle is written to `patches/build/libs/`.
+Generated Morphe bundles are written to `patches/build/libs/`.
 
-## Contributing and reporting
+## Project roadmap
 
-When reporting an issue, include the Character.AI app version and version code, Android version, device architecture, Morphe Manager version, and exact reproduction steps. Remove account identifiers, tokens, private chat contents and other personal data from logs.
+1. **Privacy validation:** verify each patch on a clean install and audit remaining consent/measurement paths without breaking login, chat, media, safety or billing.
+2. **Advertising UI:** identify real ad-rendering paths and distinguish ads from first-party promotions before implementing narrowly scoped suppression.
+3. **Appearance:** map existing settings handlers and persistence before adding any new controls.
+4. **Quality of life:** consider reduced motion, readability and contrast improvements with accessibility and low-end device performance in mind.
+
+See [FEATURE_PLAN.md](docs/FEATURE_PLAN.md) and [CAIPRIVACY_SETTINGS_DESIGN.md](docs/CAIPRIVACY_SETTINGS_DESIGN.md) for technical details.
+
+## Security and privacy boundaries
+
+Beluga's Patches does not bypass subscriptions, paid features, reward entitlements, rate limits, authentication, age restrictions, safety controls or other access controls. It does not collect or upload user data. SDK code being present in an app does not, by itself, prove that the SDK is initialized or transmitting data.
+
+When reporting issues, include the app version, Android version, device architecture, Morphe Manager version and reproduction steps. Remove account identifiers, tokens and private chat contents from logs.
 
 ## License
 
-See [LICENSE](LICENSE). This repository is an independent patch project.
+See [LICENSE](LICENSE). This is an independent community patch project.
