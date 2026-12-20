@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-20T07:19:52",
   "description": "## [1.0.0-dev.7](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-20)\n\n### ✨ New Features\n\n* rebrand project as Beluga's Patches ([125f69e](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/125f69e906b00a82706f135b9bd8a7f4e386aa78))\n\n### 🐛 Bug Fixes\n\n* preserve valid identifiers and quoted labels in rebrand ([db021a3](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/db021a35a8f370c84a3546ce7d75fc6085ffbee4))",
-  "download_url": "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7.mpp",
+  "download_url": "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/releases/download/v1.0.0-dev.7/patches-1.0.0-dev.7-hbc98fix.mpp",
   "signature_download_url": "",
   "version": "1.0.0-dev.7"
 }
