@@ -50,15 +50,15 @@ start = tasm.find(".function @36433\n")
 end = tasm.find(".end function", start)
 fn = tasm[start:end]
 for token in (
-    '"Beluga's Patches            "',
+    "\"Beluga's Patches            \"",
     '"ProfileSettings.app-settings"',
     '"ProfileSettings.app-theme"',
     '"ProfileSettings.chat-customization"',
     '"ProfileSettings.accessibility"',
 ):
-    if token not in fn and token != '"Beluga's Patches"':
+    if token not in fn and token != "\"Beluga's Patches\"":
         raise SystemExit(f"Round-trip check failed: missing {token}")
-if '"Beluga's Patches            "' not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
+if "\"Beluga's Patches            \"" not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
     raise SystemExit("Round-trip check failed: ProfileSettings entry label missing.")
 print("HBC98 round-trip validation passed.")
 PY

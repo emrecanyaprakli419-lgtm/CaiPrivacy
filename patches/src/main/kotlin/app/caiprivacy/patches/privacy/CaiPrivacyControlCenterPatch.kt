@@ -5,7 +5,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import java.util.zip.GZIPInputStream
 
-private object Beluga's PatchesBundleAsset
+private object CaiPrivacyBundleAsset
 
 /**
  * Installs the version-pinned HBC98 bundle containing the Beluga's Patches Settings hub.
@@ -25,7 +25,7 @@ val caiPrivacyControlCenterPatch = patch(
     category("Customization")
 
     execute {
-        val compressedBundle = Beluga's PatchesBundleAsset::class.java.getResourceAsStream(
+        val compressedBundle = CaiPrivacyBundleAsset::class.java.getResourceAsStream(
             "/caiprivacy/index.android.bundle.gz"
         ) ?: throw IllegalStateException(
             "Beluga's Patches HBC98 resource is missing from the patch bundle. Rebuild the patch package."
