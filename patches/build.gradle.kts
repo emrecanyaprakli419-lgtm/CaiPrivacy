@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.caiprivacy"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Beluga's Patches"
+        description = "Privacy-focused Character.AI Android patches and settings integration."
+        source = "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy"
+        author = "Beluga's Patches"
+        contact = "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/issues"
+        website = "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy"
         license = "GPLv3"
     }
 }
