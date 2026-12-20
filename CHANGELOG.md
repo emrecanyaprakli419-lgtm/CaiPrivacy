@@ -1,3 +1,13 @@
+## [1.0.0-dev.7](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.6...v1.0.0-dev.7) (2026-12-20)
+
+### ✨ New Features
+
+* rebrand project as Beluga's Patches ([125f69e](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/125f69e906b00a82706f135b9bd8a7f4e386aa78))
+
+### 🐛 Bug Fixes
+
+* preserve valid identifiers and quoted labels in rebrand ([db021a3](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/commit/db021a35a8f370c84a3546ce7d75fc6085ffbee4))
+
 ## [1.0.0-dev.6](https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/compare/v1.0.0-dev.5...v1.0.0-dev.6) (2026-12-19)
 
 ### ✨ New Features
