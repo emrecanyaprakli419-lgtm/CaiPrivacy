@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install HBC98 build tool
-        run: python -m pip install --upgrade pip talaria
+        run: python -m pip install --upgrade pip 'git+https://github.com/tuvior/Talaria.git@279c0f21e35e0e99ac699e6bdad9f237497adc12'
 
       - name: Generate and validate Beluga's Patches HBC98 resource
         run: |
