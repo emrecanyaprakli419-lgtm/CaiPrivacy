@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   packages: read
 
 jobs:
@@ -91,3 +91,15 @@ jobs:
           path: patches/build/libs/patches-*.mpp
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish HBC98-fixed MPP to GitHub Release
+        if: github.ref == 'refs/heads/feature/standalone-settings-lab'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(patches/build/libs/patches-*.mpp)
+          test "${#files[@]}" -eq 1
+          gh release upload v1.0.0-dev.7 "${files[0]}#patches-1.0.0-dev.7-hbc98fix.mpp" --repo "$GITHUB_REPOSITORY"
