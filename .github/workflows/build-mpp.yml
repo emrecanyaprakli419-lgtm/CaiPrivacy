@@ -17,6 +17,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HBC98 build tool
+        run: python -m pip install --upgrade pip talaria
+
+      - name: Generate and validate Beluga's Patches HBC98 resource
+        run: |
+          set -euo pipefail
+          bash tools/build_characterai_hbc98.sh
+          test -s patches/src/main/resources/caiprivacy/index.android.bundle.gz
+          gzip -t patches/src/main/resources/caiprivacy/index.android.bundle.gz
+          python - <<'PY'
+          import gzip
+          from pathlib import Path
+          p = Path("patches/src/main/resources/caiprivacy/index.android.bundle.gz")
+          with gzip.open(p, "rb") as f:
+              header = f.read(12)
+          if len(header) != 12 or header[:4] != bytes.fromhex("c61fbc03"):
+              raise SystemExit("Invalid Hermes bundle header.")
+          if int.from_bytes(header[8:12], "little") != 98:
+              raise SystemExit("Expected Hermes bytecode version 98.")
+          print(f"Validated HBC98 resource: {p} ({p.stat().st_size} compressed bytes)")
+          PY
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -37,7 +64,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew --no-daemon :patches:buildAndroid
 
-      - name: Verify MPP output
+      - name: Verify MPP output and embedded resource
         shell: bash
         run: |
           set -euo pipefail
@@ -49,7 +76,12 @@ jobs:
             exit 1
           fi
           test -s "${files[0]}"
-          echo "Built: ${files[0]}"
+          if ! unzip -l "${files[0]}" | grep -Fq "caiprivacy/index.android.bundle.gz"; then
+            echo "MPP does not contain the required HBC98 resource."
+            unzip -l "${files[0]}"
+            exit 1
+          fi
+          echo "Built and verified: ${files[0]}"
           sha256sum "${files[0]}"
 
       - name: Upload MPP artifact
