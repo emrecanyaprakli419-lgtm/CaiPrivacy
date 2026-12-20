@@ -1,148 +1,76 @@
-# 👋🧩 Morphe Patches template
+# Beluga's Patches
 
-Template repository for Morphe Patches.
+Privacy-focused modifications for Character.AI on Android, distributed as a Morphe-compatible patch bundle.
 
-## ❓ About
+Beluga's Patches is an independent community project. It is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
 
-Patches for apps I like.
+## Overview
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+The current compatibility baseline is Character.AI for Android, package `ai.character.app`, version **1.17.4 (version code 162)**. Patch compatibility is version-specific and is not assumed across app updates.
 
-### How to use these patches
+The project focuses on narrowly scoped privacy controls and a native-feeling entry point for existing app settings.
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+## Patch catalogue
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+| Patch | Purpose | Default |
+|---|---|---:|
+| **Beluga's Patches** | Adds a branded entry to Character.AI Settings and links to the app's existing privacy, appearance and accessibility screens. | Enabled |
+| **Reduce Advertising Identifiers** | Removes the Android advertising ID and Privacy Sandbox advertising permissions from the supported target. | Enabled |
+| **Disable Amplitude Engagement** | Optionally skips the app-owned Amplitude Engagement initializer. The separate Amplitude analytics instance is not modified. | Disabled |
+| **Protect Chat Screens** | Optionally applies Android `FLAG_SECURE` to restrict ordinary screenshots, screen recording and recent-app previews. | Disabled |
 
-## 🩹 Patches list
+The generated [patch catalogue](PATCHES.md) is maintained by the release workflow.
 
-<!-- PATCHES_START -->
+## Technical profile
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
+- **Platform:** Android
+- **Target application:** Character.AI (`ai.character.app`)
+- **Compatibility baseline:** 1.17.4 / version code 162
+- **Patch format:** Morphe `.mpp`
+- **Application bundle:** React Native with Hermes bytecode (HBC98)
+- **Implementation:** Kotlin patch definitions and version-pinned bundle transformation
+- **Build:** Gradle; CI validates bytecode transformation, packaging and Android API compatibility
 
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
+## Scope and limitations
 
-#### A list of your patches will automatically be shown here after your first patches release is created.
+- Advertising identifier permission reduction is not a complete ad blocker and does not remove every advertising or analytics SDK.
+- The Amplitude Engagement patch is separate from the app's other analytics components.
+- Screenshot protection may also prevent legitimate screenshots and recordings.
+- Appearance and accessibility shortcuts open controls already provided by Character.AI; they are not independent theme or typography engines implemented by this project.
+- Build-time patch options require a rebuilt patch bundle; they are not automatically runtime switches.
+- Support is currently limited to the exact version listed above. Other versions require inspection and compatibility validation.
+- Successful CI builds verify the build pipeline, not real-device behavior. Device-level smoke testing must be completed before claiming runtime validation.
 
-&nbsp;
+## Build
 
-## 🚀 Getting development started
+Build the Morphe patch bundle:
 
-To start using this template, follow these steps:
+```bash
+./gradlew :patches:buildAndroid
+```
 
-1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
-   [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
-   imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
-   Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
-   1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
-   2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
-   3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
-      Settings > Secrets and variables > Actions, then keep a backup of it somewhere safe and delete the file.
+The generated `.mpp` file is placed in `patches/build/libs/`. A patch bundle is not a replacement APK/APKM: Morphe applies it to a compatible base application.
 
-   Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
-   users then have to confirm the new key in Morphe Manager before they get your next release.
+## Development and verification
 
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
+Development work is maintained on the `dev` branch. The `main` branch is the stable project-facing branch.
 
-🎉 You are now ready to start creating patches!
+Before a release is considered production-ready, the target fingerprint, bytecode round-trip, package contents and Android API compatibility must pass CI. A clean-install device test should then verify launch, authentication, chat, settings and relevant enabled/disabled patch behavior.
 
-## 🧑‍💻 Dev usage
+See:
+- [Implementation plan](docs/FEATURE_PLAN.md)
+- [Character.AI 1.17.4 static audit](docs/APK_AUDIT_1.17.4.md)
+- [Settings integration design](docs/CAIPRIVACY_SETTINGS_DESIGN.md)
+- [Changelog](CHANGELOG.md)
 
-To develop and release your Patches using this template:
+## Security and privacy
 
-- **Make all changes to the `dev` branch.**
-- For local development work build your patches using the gradle task `./gradlew buildAndroid` to generate the mpp file found in `patches/build/libs/patches-*.mpp`. Apply your patches locally using Morphe Desktop tool like any other patch bundle.
-- Always use [Semantic commit](https://kapeli.com/cheat_sheets/Semantic_Commits.docset/Contents/Resources/Documents/index) messages for commits. To keep it simple use only 3 commit message types: 
-  - `feat: Added a new feature`
-  - `fix: Some problem now fixed`
-  - `chore: Random change you do not want in the user facing changelog`
-- Commits of `fix:` and `feat:` will automatically generate new pre-releases and `chore:` will not create a new release.
-- Users can apply your dev branch releases by enabling `pre-release` in Morphe Manager patch sources.
-- When your dev branch is ready, and you want a stable release, merge dev branch to main (do not squash, and only merge).
-- **Always use semantic release (release.yml)**. Do not manually upload or create releases by hand
-  because many files must be updated and release.yml handles everything.
+The project does not bypass subscriptions, paid features, authentication, rate limits, age restrictions, safety controls or other access controls. Beluga's Patches does not collect or upload user data.
 
-## 🤓 Tips
-- See the [patcher documentation](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/1_patcher_intro.md) for more examples of creating patches and fingerprints.
-- Do not use AI to create new release scripts. The `release.yml` here already handles everything.
-  If you need something custom with your releases then modify the existing `release.yml`
-  and `.releaserc` instead of writing everything new from scratch.
-- Do not manually edit or manually commit any generated files such as: `patches-list.json`,
-  `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`.  These files will be automatically updated by `release.yml`.
-- Do not force push any semantic release commits as that will break all future releases.
-  If you need to fix a broken release, it's always easiest to create a new release instead of 
-  fixing an existing release.
+Static SDK presence is not treated as proof of runtime initialization or network transmission. Findings and feature claims are limited to evidence available from inspection and testing.
 
+When reporting an issue, include the target app version, Android version, device architecture, Morphe version and reproducible steps. Remove account identifiers, access tokens and private conversation content from logs.
 
-## 🤖 AI issue triage
+## Licensing
 
-The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses configurable AI models through [OpenRouter](https://openrouter.ai)
-to help with new issues. The repository can be configured to use free or paid models; the selected model is controlled by the `OPENROUTER_MODEL` repository variable:
-
-- It rewrites titles that do not match the issue text, as `bug:`, `feat:` or `question:`.
-- It closes issues without enough information to act on, and asks the author for the missing details.
-  When the author then edits the issue or replies, it is checked again, and reopened if there is enough
-  information. This happens at most 2 times (`MAX_RECHECKS` in [triage.js](.github/scripts/issue-triage/triage.js)).
-  Issues with logs, screenshots or other attachments are never closed.
-
-### Setup
-
-1. Create an [OpenRouter](https://openrouter.ai) account, then create an [API key](https://openrouter.ai/settings/keys).
-2. In your repo, open Settings > Secrets and variables > Actions, and add the key as a **secret** named `OPENROUTER_API_KEY`.
-3. Check that issues are enabled in Settings > General > Features.
-
-Without the key, no issue is changed and each run only logs a warning. If you do not want AI triage, turn the
-action off in the Actions tab > Issue triage > "..." menu > Disable workflow.
-
-### Options
-
-All are optional repository **variables** (Settings > Secrets and variables > Actions > Variables):
-
-| Variable | Description |
-|---|---|
-| `OPENROUTER_MODEL` | The OpenRouter model or comma-separated fallback models to use. Free and paid models are supported. If unset, the fallback list in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js) is used. |
-| `ISSUE_TRIAGE_MODE` | Set to `dry-run` to only show the planned changes in the summary of each run. The AI is still used. |
-| `ISSUE_TRIAGE_INCLUDE_MAINTAINERS` | Set to `true` to also triage issues of the repo owner, members and collaborators, which are skipped by default. Useful for testing. |
-
-To triage an issue again, such as after a failed run, use Actions > Issue triage > Run workflow.
-
-### Limits and privacy
-
-- Request limits, pricing and availability depend on the selected model and your OpenRouter account. An issue normally uses one request,
-  plus one for each time it is checked again. Failed requests are retried with the configured fallback models.
-- Model availability can change. If runs start to fail, set `OPENROUTER_MODEL` to another supported model.
-- The text of issues is sent to OpenRouter and the selected model provider, which may log it or use it
-  for training. Review the applicable OpenRouter and provider privacy settings before enabling this workflow.
-
-
-<!-- The patches end tag is intentionally placed here so the first release will clean up 
-     this readme of all developer instructions above. -->
-<!-- PATCHES_END -->
-
-### 🛠️ Building locally
-
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
-
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
-
-## 📜 License
-
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Licensed under [GNU General Public License v3.0](LICENSE). Morphe compatibility is descriptive only; this project uses distinct branding and is independently maintained.
