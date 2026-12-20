@@ -85,9 +85,9 @@ For each patch and supported version:
 
 ## Current release status
 
-- Latest previously published development bundle: `v1.0.0-dev.5`. The Beluga's Patches hub implementation is under CI validation on `dev`.
-- CI release workflow completed successfully for commit `9c79591d30a2b170d29c3a7fe3f976512dea9e08`.
-- The CI result verifies packaging/compilation, not on-device runtime correctness.
+- The Beluga's Patches Settings hub implementation is present on the `dev` branch.
+- Use the latest GitHub Actions run and Releases page as the source of truth for the current package version; older release tags may not include the current implementation.
+- CI validates the HBC98 transformation, patch packaging and compilation. It does not establish on-device runtime correctness.
 - Runtime tests have not yet been performed.
 - Exact compatibility is currently limited to Character.AI 1.17.4 (version code 162).
 
