@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the version-pinned CaiPrivacy hub integration to Character.AI HBC 98.
+"""Apply the version-pinned Beluga's Patches hub integration to Character.AI HBC 98.
 
 The patch deliberately reuses existing Settings route descriptors and existing
 navigation destinations. It fails closed when the expected bundle/function
@@ -83,13 +83,13 @@ def patch_workspace(workspace: Path) -> None:
     target = [item for item in strings if item.get("id") == TARGET_STRING]
     if len(target) != 1 or target[0].get("value") not in (
         EXPECTED_STRING,
-        "CaiPrivacy                  ",
+        "Beluga's Patches            ",
     ):
         raise SystemExit(
             "Refusing to patch: string 86597 no longer matches the audited "
             "ProfileSettings.data-privacy entry."
         )
-    target[0]["value"] = "CaiPrivacy                  "
+    target[0]["value"] = "Beluga's Patches            "
 
     source = functions_path.read_text(encoding="utf-8")
     old_key_reference = 's@86597 "ProfileSettings.data-privacy"'
@@ -97,7 +97,7 @@ def patch_workspace(workspace: Path) -> None:
         raise SystemExit("Refusing to patch: expected the Settings row and screen title to share string 86597.")
     # Keep the inline TASM string operands in sync with strings.json. Talaria
     # treats those inline values as authoritative when rebuilding the bundle.
-    source = source.replace(old_key_reference, 's@86597 "CaiPrivacy                  "')
+    source = source.replace(old_key_reference, 's@86597 "Beluga's Patches            "')
     begin = source.find(f".function @{TARGET_FUNCTION}\n")
     if begin < 0:
         raise SystemExit("Refusing to patch: DataPrivacyScreen function was not found.")
@@ -108,7 +108,7 @@ def patch_workspace(workspace: Path) -> None:
     fn = source[begin:end]
 
     if '"ProfileSettings.app-settings"' in fn:
-        raise SystemExit("CaiPrivacy hub section is already present; refusing duplicate patch.")
+        raise SystemExit("Beluga's Patches hub section is already present; refusing duplicate patch.")
     marker = (
         "    NewArray r10, 2\n"
         "    DefineOwnInDenseArray r10, r11, 0\n"
@@ -122,7 +122,7 @@ def patch_workspace(workspace: Path) -> None:
     if ending < 0 or fn.count(legal_section_end) != 1:
         raise SystemExit("Refusing to patch: expected second Settings section boundary changed.")
 
-    # Replace the old legal-link section with the CaiPrivacy quick-control section.
+    # Replace the old legal-link section with the Beluga's Patches quick-control section.
     # The account-level legal/privacy destinations remain available elsewhere in the app.
     patched_fn = fn[:insertion] + APP_SETTINGS_SECTION + fn[ending:]
     new_source = source[:begin] + patched_fn + source[end:]
@@ -145,7 +145,7 @@ def patch_workspace(workspace: Path) -> None:
     )
     functions_path.write_text(new_source, encoding="utf-8")
     print(
-        "Patched HBC 98 workspace: CaiPrivacy label + existing app-owned "
+        "Patched HBC 98 workspace: Beluga's Patches label + existing app-owned "
         "theme/chat/accessibility settings."
     )
 

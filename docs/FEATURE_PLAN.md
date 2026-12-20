@@ -1,4 +1,4 @@
-# CaiPrivacy implementation plan
+# Beluga's Patches implementation plan
 
 ## Supported target
 
@@ -27,7 +27,7 @@
 - [ ] Verify all patches on a device with the exact supported app version.
 - [ ] Audit the remaining analytics/consent paths before adding further collection controls.
 
-**Guardrails:** no blanket host blocking, no removal of authentication or service security, and no collection or upload of user data by CaiPrivacy.
+**Guardrails:** no blanket host blocking, no removal of authentication or service security, and no collection or upload of user data by Beluga's Patches.
 
 ## Phase 2 — ads and promotional UI
 
@@ -49,19 +49,19 @@ The inspected bundle contains identifiers such as `handleSetChatColors` and `han
 
 No theme, wallpaper or animation patch is currently implemented.
 
-## Phase 3.5 — CaiPrivacy settings entry and control center
+## Phase 3.5 — Beluga's Patches settings entry and control center
 
-- [x] Define the required in-app CaiPrivacy settings experience and implementation gates.
+- [x] Define the required in-app Beluga's Patches settings experience and implementation gates.
 - [x] Confirm that Morphe's generic preference framework does not by itself add a row to Character.AI's own React Native Settings screen.
 - [ ] Map the exact Character.AI 1.17.4 Settings navigation component and native/React Native boundary.
 - [ ] Identify a stable, version-specific insertion hook; reject brittle Hermes bytecode offset/string replacement.
-- [x] Add a CaiPrivacy entry to the existing Settings list and reuse the registered DataPrivacy screen as the CaiPrivacy control center.
+- [x] Add a Beluga's Patches entry to the existing Settings list and reuse the registered DataPrivacy screen as the Beluga's Patches control center.
 - [x] Connect the control center to the existing app-owned theme, chat-customization and accessibility screens through their registered navigation routes.
 - [ ] Clearly label build-time patch status separately from runtime toggles.
 
 Design specification: [CAIPRIVACY_SETTINGS_DESIGN.md](CAIPRIVACY_SETTINGS_DESIGN.md).
 
-**Current status:** HBC98 bundle patch implementation is present in the `dev` branch. The CaiPrivacy entry reuses the registered DataPrivacy route; the screen retains its existing privacy controls and adds links to the app-owned theme, chat-customization and accessibility screens. Runtime controls are the host app's existing controls, not newly invented CaiPrivacy switches. Await HBC round-trip, MPP packaging, and device smoke-test results before treating this as production verified.
+**Current status:** HBC98 bundle patch implementation is present in the `dev` branch. The Beluga's Patches entry reuses the registered DataPrivacy route; the screen retains its existing privacy controls and adds links to the app-owned theme, chat-customization and accessibility screens. Runtime controls are the host app's existing controls, not newly invented Beluga's Patches switches. Await HBC round-trip, MPP packaging, and device smoke-test results before treating this as production verified.
 
 ## Phase 4 — quality of life
 
@@ -85,7 +85,7 @@ For each patch and supported version:
 
 ## Current release status
 
-- Latest previously published development bundle: `v1.0.0-dev.5`. The CaiPrivacy hub implementation is under CI validation on `dev`.
+- Latest previously published development bundle: `v1.0.0-dev.5`. The Beluga's Patches hub implementation is under CI validation on `dev`.
 - CI release workflow completed successfully for commit `9c79591d30a2b170d29c3a7fe3f976512dea9e08`.
 - The CI result verifies packaging/compilation, not on-device runtime correctness.
 - Runtime tests have not yet been performed.

@@ -1,8 +1,8 @@
-# CaiPrivacy
+# Beluga's Patches
 
-**Independent community patch project for Character.AI Android.** CaiPrivacy is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
+**Independent community patch project for Character.AI Android.** Beluga's Patches is not affiliated with, endorsed by, or supported by Character.AI or Morphe.
 
-CaiPrivacy prioritizes privacy first, careful ad/promotion cleanup second, and visual customization third. It is built on the Morphe Patches framework and currently targets the official Android package `ai.character.app`.
+Beluga's Patches prioritizes privacy first, careful ad/promotion cleanup second, and visual customization third. It is built on the Morphe Patches framework and currently targets the official Android package `ai.character.app`.
 
 ## Current development release
 
@@ -18,9 +18,9 @@ The development bundle contains:
 
 The screenshot-protection patch is opt-in because it can prevent useful screenshots and recordings.
 
-**Important:** CaiPrivacy does not yet remove every in-app ad. The current privacy patch narrows access to advertising identifiers; it does not remove ad SDKs, block ad requests, or guarantee zero telemetry. The exact ad-rendering paths still need to be verified before a safe ad-display patch can be released.
+**Important:** Beluga's Patches does not yet remove every in-app ad. The current privacy patch narrows access to advertising identifiers; it does not remove ad SDKs, block ad requests, or guarantee zero telemetry. The exact ad-rendering paths still need to be verified before a safe ad-display patch can be released.
 
-No separate custom-theme, wallpaper, or animation patch has been released yet. The inspected app bundle already contains chat-color and wallpaper handlers; CaiPrivacy will only extend those paths after checking existing permissions and entitlement behavior.
+No separate custom-theme, wallpaper, or animation patch has been released yet. The inspected app bundle already contains chat-color and wallpaper handlers; Beluga's Patches will only extend those paths after checking existing permissions and entitlement behavior.
 
 ## Install the development bundle
 
@@ -45,7 +45,7 @@ See [FEATURE_PLAN.md](docs/FEATURE_PLAN.md) and [APK_AUDIT_1.17.4.md](docs/APK_A
 
 A Morphe patch changes only code/resources that match a verified fingerprint. Character.AI updates can change classes, methods, resources and UI frameworks, so compatibility must be checked per app version.
 
-CaiPrivacy will not bypass subscriptions, paid features, reward entitlements, rate limits, authentication, age restrictions, safety controls or other access controls. It will not block arbitrary domains or modify private chat contents. SDK code being bundled does not by itself prove that the SDK is initialized or sending data.
+Beluga's Patches will not bypass subscriptions, paid features, reward entitlements, rate limits, authentication, age restrictions, safety controls or other access controls. It will not block arbitrary domains or modify private chat contents. SDK code being bundled does not by itself prove that the SDK is initialized or sending data.
 
 The CI build for `v1.0.0-dev.2` succeeded and generated the Morphe bundle. **No on-device functional test has been performed yet.** Treat this as an early development build.
 

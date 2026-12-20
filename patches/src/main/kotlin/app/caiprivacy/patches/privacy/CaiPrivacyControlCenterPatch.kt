@@ -5,10 +5,10 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import java.util.zip.GZIPInputStream
 
-private object CaiPrivacyBundleAsset
+private object Beluga's PatchesBundleAsset
 
 /**
- * Installs the version-pinned HBC98 bundle containing the CaiPrivacy Settings hub.
+ * Installs the version-pinned HBC98 bundle containing the Beluga's Patches Settings hub.
  *
  * The compressed resource is generated and round-trip validated by
  * tools/build_characterai_hbc98.sh before the patch bundle is packaged.
@@ -17,18 +17,18 @@ private object CaiPrivacyBundleAsset
  */
 @Suppress("unused")
 val caiPrivacyControlCenterPatch = patch(
-    name = "CaiPrivacy Control Center",
-    description = "Adds CaiPrivacy to Character.AI Settings with shortcuts to app appearance and accessibility controls.",
+    name = "Beluga's Patches",
+    description = "Adds Beluga's Patches to Character.AI Settings with shortcuts to app appearance and accessibility controls.",
     default = true
 ) {
     compatibleWith(characterAi1174)
     category("Customization")
 
     execute {
-        val compressedBundle = CaiPrivacyBundleAsset::class.java.getResourceAsStream(
+        val compressedBundle = Beluga's PatchesBundleAsset::class.java.getResourceAsStream(
             "/caiprivacy/index.android.bundle.gz"
         ) ?: throw IllegalStateException(
-            "CaiPrivacy HBC98 resource is missing from the patch bundle. Rebuild the patch package."
+            "Beluga's Patches HBC98 resource is missing from the patch bundle. Rebuild the patch package."
         )
 
         val targetBundle = resourceFile("assets/index.android.bundle")
@@ -38,7 +38,7 @@ val caiPrivacyControlCenterPatch = patch(
             while (headerBytesRead < header.size) {
                 val count = input.read(header, headerBytesRead, header.size - headerBytesRead)
                 if (count < 0) {
-                    throw IllegalStateException("CaiPrivacy HBC98 resource is truncated.")
+                    throw IllegalStateException("Beluga's Patches HBC98 resource is truncated.")
                 }
                 headerBytesRead += count
             }
@@ -55,7 +55,7 @@ val caiPrivacyControlCenterPatch = patch(
                 ((header[11].toInt() and 0xFF) shl 24)
 
             if (!magicMatches || version != 98) {
-                throw IllegalStateException("CaiPrivacy resource is not a valid Hermes HBC98 bundle.")
+                throw IllegalStateException("Beluga's Patches resource is not a valid Hermes HBC98 bundle.")
             }
 
             targetBundle.outputStream().buffered(64 * 1024).use { output ->

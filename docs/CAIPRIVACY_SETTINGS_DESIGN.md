@@ -1,8 +1,8 @@
-# CaiPrivacy in-app settings design
+# Beluga's Patches in-app settings design
 
 ## Goal
 
-Add a `CaiPrivacy` entry to Character.AI's own Settings screen. Selecting it must open a dedicated settings surface inside the app, not merely the Morphe Manager patch-selection screen.
+Add a `Beluga's Patches` entry to Character.AI's own Settings screen. Selecting it must open a dedicated settings surface inside the app, not merely the Morphe Manager patch-selection screen.
 
 Target baseline: Character.AI 1.17.4 (version code 162), package `ai.character.app`.
 
@@ -10,9 +10,9 @@ Target baseline: Character.AI 1.17.4 (version code 162), package `ai.character.a
 
 ### Entry point
 
-- A visible row named **CaiPrivacy** in the app's existing Settings screen.
+- A visible row named **Beluga's Patches** in the app's existing Settings screen.
 - A shield/settings icon consistent with the host app.
-- Selecting the row opens the CaiPrivacy control center.
+- Selecting the row opens the Beluga's Patches control center.
 - Back navigation returns to the original Settings screen.
 - The feature must not replace or break existing settings rows.
 
@@ -37,8 +37,8 @@ Each runtime control must be connected to a verified renderer/state handler and 
 
 #### About and reset
 
-- CaiPrivacy version and supported host-app version.
-- Reset CaiPrivacy runtime preferences.
+- Beluga's Patches version and supported host-app version.
+- Reset Beluga's Patches runtime preferences.
 - Explain which settings require rebuilding/repatching the APK.
 
 ## Technical findings
@@ -46,13 +46,13 @@ Each runtime control must be connected to a verified renderer/state handler and 
 - The inspected APK is React Native with a compiled Hermes bundle and contains native Android code.
 - The Hermes bundle contains identifiers such as `handleSetChatColors` and `handleSetWallpaper`. These are leads only; they do not prove the complete state flow or a safe hook.
 - Morphe's shared settings framework can add preference screens to Morphe-integrated applications. That mechanism alone does not automatically add a row to Character.AI's own React Native Settings screen.
-- The existing CaiPrivacy project is a Morphe patch bundle. Its current patch module does not yet contain a verified Character.AI settings-screen fingerprint or a runtime preference bridge.
+- The existing Beluga's Patches project is a Morphe patch bundle. Its current patch module does not yet contain a verified Character.AI settings-screen fingerprint or a runtime preference bridge.
 
 ## Implementation sequence
 
 1. Identify the actual Character.AI Settings navigation component and the native/React Native boundary from the exact 1.17.4 bundle.
-2. Identify a stable, version-specific hook that can add a CaiPrivacy row without rewriting arbitrary Hermes bytecode.
-3. Add a native CaiPrivacy screen/bridge with a small, versioned preference store.
+2. Identify a stable, version-specific hook that can add a Beluga's Patches row without rewriting arbitrary Hermes bytecode.
+3. Add a native Beluga's Patches screen/bridge with a small, versioned preference store.
 4. Wire the row to the screen and verify back navigation, process recreation and preference persistence.
 5. Map each appearance setting from UI control to state persistence and renderer before enabling it.
 6. Add runtime privacy switches only where the app exposes a safe runtime control. Keep build-time manifest/DEX patches clearly marked as build-time.
@@ -88,4 +88,4 @@ The supplied bundle header identifies **Hermes bytecode version 98 (HBC 98)**. T
 
 **Implementation now exists on `dev`, pending CI and device verification.**
 
-The implementation reuses the existing `DataPrivacy` navigation route and renames its Settings entry and NavBar title to `CaiPrivacy`. The data-privacy controls remain in place. The former legal-links section is replaced by an App settings section with links to the existing `AppThemeSettings`, `ChatCustomizationSettings`, and `AccessibilitySettings` routes. These are the host application's existing screens and persistence handlers; no fake CaiPrivacy switches are added. The patch is pinned to HBC98 and Character.AI 1.17.4. CI must validate assembly and the MPP payload; the app has not yet been smoke-tested on a physical device.
+The implementation reuses the existing `DataPrivacy` navigation route and renames its Settings entry and NavBar title to `Beluga's Patches`. The data-privacy controls remain in place. The former legal-links section is replaced by an App settings section with links to the existing `AppThemeSettings`, `ChatCustomizationSettings`, and `AccessibilitySettings` routes. These are the host application's existing screens and persistence handlers; no fake Beluga's Patches switches are added. The patch is pinned to HBC98 and Character.AI 1.17.4. CI must validate assembly and the MPP payload; the app has not yet been smoke-tested on a physical device.

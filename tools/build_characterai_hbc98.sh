@@ -16,7 +16,7 @@ EXPECTED_SHA256='305be7f79bc9db9e41a591a8c118f38c04778c105636db45be0321fed2b14d3
 
 echo "Downloading pinned Character.AI 1.17.4 base APK..."
 curl --fail --location --retry 3 --retry-all-errors \
-  --user-agent "Mozilla/5.0 (compatible; CaiPrivacyBuild/1.0)" \
+  --user-agent "Mozilla/5.0 (compatible; Beluga's PatchesBuild/1.0)" \
   "$APK_URL" --output "$APK"
 echo "$EXPECTED_SHA256  $APK" | sha256sum --check
 
@@ -43,22 +43,22 @@ import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
 strings = json.loads((p / "strings.json").read_text())
 s = next((x["value"] for x in strings if x["id"] == 86597), None)
-if s is None or s.rstrip() != "CaiPrivacy":
-    raise SystemExit("Round-trip check failed: CaiPrivacy label missing.")
+if s is None or s.rstrip() != "Beluga's Patches":
+    raise SystemExit("Round-trip check failed: Beluga's Patches label missing.")
 tasm = (p / "functions.tasm").read_text()
 start = tasm.find(".function @36433\n")
 end = tasm.find(".end function", start)
 fn = tasm[start:end]
 for token in (
-    '"CaiPrivacy                  "',
+    '"Beluga's Patches            "',
     '"ProfileSettings.app-settings"',
     '"ProfileSettings.app-theme"',
     '"ProfileSettings.chat-customization"',
     '"ProfileSettings.accessibility"',
 ):
-    if token not in fn and token != '"CaiPrivacy"':
+    if token not in fn and token != '"Beluga's Patches"':
         raise SystemExit(f"Round-trip check failed: missing {token}")
-if '"CaiPrivacy                  "' not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
+if '"Beluga's Patches            "' not in tasm[tasm.find(".function @35590\n"):tasm.find(".end function",tasm.find(".function @35590\n"))]:
     raise SystemExit("Round-trip check failed: ProfileSettings entry label missing.")
 print("HBC98 round-trip validation passed.")
 PY

@@ -1,4 +1,4 @@
-rootProject.name = "caiprivacy-patches"
+rootProject.name = "belugas-patches"
 
 pluginManagement {
     repositories {

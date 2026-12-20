@@ -14,8 +14,8 @@ group = "app.caiprivacy"
 
 patches {
     about {
-        name = "CaiPrivacy"
-        description = "Privacy and interface customization patches for Character.AI Android"
+        name = "Beluga's Patches"
+        description = "Privacy and interface customization patches for Character.AI Android, by Beluga's Patches."
         source = "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy"
         author = "emrecanyaprakli419-lgtm"
         contact = "https://github.com/emrecanyaprakli419-lgtm/CaiPrivacy/issues"
