@@ -102,4 +102,6 @@ jobs:
           shopt -s nullglob
           files=(patches/build/libs/patches-*.mpp)
           test "${#files[@]}" -eq 1
-          gh release upload v1.0.0-dev.7 "${files[0]}#patches-1.0.0-dev.7-hbc98fix.mpp" --repo "$GITHUB_REPOSITORY"
+          release_asset="patches/build/libs/patches-1.0.0-dev.7-hbc98fix.mpp"
+          cp "${files[0]}" "$release_asset"
+          gh release upload v1.0.0-dev.7 "$release_asset" --repo "$GITHUB_REPOSITORY"
