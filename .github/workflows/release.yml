@@ -74,7 +74,7 @@ jobs:
 
       - name: Upload built Morphe patch bundle for inspection
         if: steps.release.outputs.new_release_published == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: caiprivacy-mpp-build
           path: patches/build/libs/patches-*.mpp
@@ -102,7 +102,7 @@ jobs:
 
       - name: Upload locally built Morphe patch bundle
         if: steps.release.outputs.new_release_published != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: caiprivacy-mpp-build-fallback
           path: patches/build/libs/patches-*.mpp

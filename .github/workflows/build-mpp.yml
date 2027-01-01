@@ -61,7 +61,7 @@ jobs:
           sha256sum "${files[0]}"
 
       - name: Upload MPP artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: belugas-patches-mpp
           path: patches/build/libs/patches-*.mpp
